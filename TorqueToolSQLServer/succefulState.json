@@ -1,0 +1,100 @@
+{
+  "General": {
+    "Date": "2024-07-19T11:08:08.600",
+    "SequenceNumber": 1,
+    "State": "Ok",
+    "Duration": 3246,
+    "ErrorCode": 0,
+    "ErrorText": "OK"
+  },
+  "Steps": [
+    {
+      "StepNumber": 1,
+      "Torque": {
+        "Unit": "Nm",
+        "Value": 0.2,
+        "Target": {
+          "Target": 0,
+          "Lower": 0,
+          "Upper": 2
+        }
+      },
+      "Angle": {
+        "Unit": "°",
+        "Value": 360.5,
+        "Target": {
+          "Target": 360,
+          "Lower": 0,
+          "Upper": 400
+        }
+      },
+      "State": "Ok"
+    },
+    {
+      "StepNumber": 3,
+      "Torque": {
+        "Unit": "Nm",
+        "Value": 5,
+        "Target": {
+          "Target": 5,
+          "Lower": 4,
+          "Upper": 15
+        }
+      },
+      "Angle": {
+        "Unit": "°",
+        "Value": 3939.3,
+        "Target": {
+          "Target": 0,
+          "Lower": 0,
+          "Upper": 0
+        }
+      },
+      "State": "Ok"
+    },
+    {
+      "StepNumber": 5,
+      "Torque": {
+        "Unit": "Nm",
+        "Value": 15,
+        "Target": {
+          "Target": 15,
+          "Lower": 14.25,
+          "Upper": 15.75
+        }
+      },
+      "Angle": {
+        "Unit": "°",
+        "Value": 30.2,
+        "Target": {
+          "Target": 0,
+          "Lower": 0,
+          "Upper": 0
+        }
+      },
+      "State": "Ok"
+    },
+    {
+      "StepNumber": 0,
+      "Torque": {
+        "Unit": "Nm",
+        "Value": 0,
+        "Target": {
+          "Target": 0,
+          "Lower": 0,
+          "Upper": 0
+        }
+      },
+      "Angle": {
+        "Unit": "°",
+        "Value": 0,
+        "Target": {
+          "Target": 0,
+          "Lower": 0,
+          "Upper": 0
+        }
+      },
+      "State": "Ok"
+    }
+  ]
+}

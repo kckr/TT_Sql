@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="../static/cdn.jsdelivr_toastify.js"></script>
+    <script src="../static/socket.io.min.js"></script>
+
+   </head>
+<style>
+    @import url(https://fonts.googleapis.com/css?family=Nunito:400,800);
+    body, html {
+  height: 100%;
+        overflow: hidden;
+        font-family: Nunito, serif;
+}
+   body {
+  color: #333;
+  padding: 1.5em;
+       {#font-family: "Lucinda Grande", "Lucinda Sans Unicode", Helvetica, Arial, Verdana, sans-serif;#}
+       font-family: Nunito, serif;
+       background-color: aliceblue;
+       text-rendering: optimizeLegibility;
+}
+table {
+  background: white;
+	border-radius: 3px;
+	border-collapse: collapse;
+	height: fit-content;
+	margin: inherit;
+    margin-top: 20px;
+	max-width: 1079px;
+	padding: 5px;
+	width: 100%;
+	box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+	animation: float 5s infinite;
+
+}
+
+th {
+  color: #D5DDE5;
+	background: #1b1e24;
+	border-bottom: 4px solid #9ea7af;
+	border-right: 1px solid #343a45;
+	font-size: 14px;
+	font-weight: 100;
+	padding: 24px;
+	text-align: left;
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+	vertical-align: middle;
+    border-top-right-radius: 5px;
+    border-top-left-radius: 5px;
+
+}
+th,
+td {
+
+  line-height: 1.5;
+  padding: 0.75em;
+  text-align: left;
+}
+/* Stack rows vertically on small screens */
+@media (max-width: 30em) {
+  /* Hide column labels */
+  thead tr {
+    position: absolute;
+    top: -9999em;
+    left: -9999em;
+  }
+  tr {
+    border: 0.125em solid #333333;
+    border-bottom: 0;
+       border-radius: 5px;
+      text-shadow: 0 1px 1px rgba(256, 256, 256, 0.1);
+
+  }
+  /* Leave a space between table rows */
+  tr + tr {
+    margin-top: 1.5em;
+  }
+  /* Get table cells to act like rows */
+  tr,
+  td {
+    display: block;
+  }
+  td {
+    border: none;
+    border-bottom: 0.125em solid #333;
+  /* Leave a space for data labels */
+    padding-left: 50%;
+  }
+  /* Add data labels */
+  td:before {
+    content: attr(data-label);
+    display: inline-block;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-left: -100%;
+    width: 100%;
+  }
+}
+/* Stack labels vertically on smaller screens */
+@media (max-width: 20em) {
+  td {
+    padding-left: 0.75em;
+  }
+  td:before {
+    display: block;
+    margin-bottom: 0.75em;
+    margin-left: 0;
+  }
+}
+   .custom02 p {
+	position: relative;
+}
+.custom02 input,
+.custom02 label {
+	-webkit-transition: all .2s;
+	transition: all .2s;
+	font-size: 15px;
+	font-family: 'Open Sans', sans-serif;
+	font-weight: 400;
+}
+.custom02 input {
+	width: 300px;
+	padding: .5em .5em .5em 3.5em;
+	border: 1px solid #aaa;
+	background: #fff;
+	border-radius: 0;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	color: #333;
+}
+.custom02 label {
+	position: absolute;
+	top: .7em;
+	left: .5em;
+	color: #aaa;
+	line-height: 1;
+}
+.custom02 input:focus {
+	padding-left: 1.5em;
+}
+.custom02 input:focus + label {
+	top: .75em;
+	left: -.4em;
+	-webkit-transform: rotate(-90deg) scale(.7);
+	transform: rotate(-90deg) scale(.7);
+}
+.custom03 p {
+	position: relative;
+}
+.custom03 input,
+.custom03 label {
+	-webkit-transition: all .2s;
+	transition: all .2s;
+	font-size: 15px;
+	font-family: 'Open Sans', sans-serif;
+	font-weight: 400;
+}
+.custom03 input {
+	width: 300px;
+	padding: .5em .5em .5em 3.5em;
+	border: 1px solid #aaa;
+	background: #fff;
+	border-radius: 0;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	color: #333;
+}
+.custom03 label {
+	position: absolute;
+	top: .7em;
+	left: .5em;
+	color: #aaa;
+	line-height: 1;
+}
+.custom03 input:focus {
+	padding-left: .5em;
+}
+.custom03 input:focus + label {
+	top: -2.5em;
+	left: 0;
+	padding: .4em .7em .45em;
+	border-radius: .2em;
+	background-color: #3498db;
+	color: #fff;
+	font-size: 14px;
+}
+.custom03 input:focus + label::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	margin-left: -6px;
+	border: 6px solid transparent;
+	border-top-color: #3498db;
+}
+
+
+/* HTML: <div class="loader"></div> */
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 45px;
+  height: 7px;
+  box-shadow: 0 3px 0 #fff;
+  background: linear-gradient(#fff 0 0) 50%/2px 100% no-repeat;
+  display: inline-grid;
+}
+.loader:before,
+.loader:after{
+  content: "";
+  grid-area: 1/1;
+  background: radial-gradient(circle closest-side, var(--c,#fff) 92%,#0000 ) 0 0/calc(100%/4) 100%;
+  clip-path: inset(0 50% 0 0);
+  animation: l3 1s infinite linear;
+}
+.loader:after{
+  --c: green;
+  clip-path: inset(0 0 0 50%);
+}
+@keyframes l3 {
+    100% {background-position: calc(100%/3) 0}
+}
+   /* HTML: <div class="loader"></div> */
+
+/* CSS */
+.button-30 {
+    min-width: 205px;
+  align-items: center;
+  appearance: none;
+  {#background-color: #FCFCFD;#}
+
+  border-radius: 4px;
+  border-width: 0;
+    width: 100%;
+  box-shadow: rgba(45, 35, 66, 0.4) 0 2px 4px,rgba(45, 35, 66, 0.3) 0 7px 13px -3px,#D6D6E7 0 -3px 0 inset;
+  box-sizing: border-box;
+  color: #36395A;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "JetBrains Mono",monospace;
+  justify-content: center;
+  line-height: 1;
+  list-style: none;
+  overflow: hidden;
+  padding-left: 16px;
+  padding-right: 16px;
+     margin-left: 15px;
+  position: relative;
+  text-align: left;
+  text-decoration: none;
+  transition: box-shadow .15s,transform .15s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  white-space: nowrap;
+  will-change: box-shadow,transform;
+  font-size: 30px;
+
+}
+
+.button-30:focus {
+  box-shadow: #D6D6E7 0 0 0 1.5px inset, rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
+}
+
+.button-30:hover {
+  box-shadow: rgba(45, 35, 66, 0.4) 0 4px 8px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
+    background-color: mediumspringgreen;
+    background-image: linear-gradient(mediumspringgreen, #333);
+    color: white;
+    font-weight: bold;
+  transform: translateY(3px);
+}
+
+.button-30:active {
+  box-shadow: #D6D6E7 0 3px 7px inset;
+  transform: translateY(2px);
+}
+.label-maker{
+
+
+
+    text-shadow:0 0 20px rgba(255,255,255,.5);
+    font-family: "Eaton Medium", serif;
+    font-weight: 600;
+}
+.label-maker input{
+    border: 1px solid #999;
+    border-radius: 3px;
+    border-bottom-color: #000;
+    padding: .5em;
+    display: inline-block;
+    color: #fff;
+    font-family: monospace;
+    font-size: 1.2em;
+    letter-spacing: .5em;
+    text-shadow:
+        /*inner*/ 0 0 1px #000,
+        /*top*/   0 -2px 1px #aaa,
+        /*right*/ 2px 0 1px #6a6161,
+        /*botom*/ 0 2px 0 #191717,
+        /*left*/ -2px 0 1px #201f1f;
+    /*text-shadow: 0 0 1px #000, 0 -2px 1px #aaa, 2px 0 1px #6a6161, 0 2px 0 #191717, -2px 0 1px #201f1f;*/
+    background-color: #333;
+    background-image: linear-gradient(#444, #333);
+    box-shadow: 0 1px 1px #ccc;
+}
+.checkmark {
+  width: 17px;
+     display: inline-grid;
+}
+
+.path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+  animation: dash 2s ease-in-out;
+  -webkit-animation: dash 2s ease-in-out;
+}
+
+.spin {
+  animation: spin 2s;
+  -webkit-animation: spin 2s;
+  transform-origin: 50% 50%;
+  -webkit-transform-origin: 50% 50%;
+}
+
+@-webkit-keyframes dash {
+ 0% {
+   stroke-dashoffset: 1000;
+ }
+ 100% {
+   stroke-dashoffset: 0;
+ }
+}
+
+@keyframes dash {
+ 0% {
+   stroke-dashoffset: 1000;
+ }
+ 100% {
+   stroke-dashoffset: 0;
+ }
+}
+
+@-webkit-keyframes spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@-webkit-keyframes text {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+  @keyframes text {
+  0% {
+    opacity: 0; }
+  100% {
+    opacity: 1;
+  }
+}
+  #addReworkText {
+      margin-top: 10px;
+      height:50px;
+      line-height:50px;
+      text-align:center;
+      float:left;
+      background-color: #4b943f;
+      transition:0.3s;
+      text-transform:uppercase;
+      font-weight:bold;
+      border-radius: 5px;
+      color: white;
+  }
+  #addReworkText:hover {
+      background-color:green;
+  }
+#reworkBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 12px;
+  background: rgb(222, 23, 23);
+  box-shadow: -3px -3px 5px 1px rgba(255, 255, 255, .88),
+              -3px -3px 7px rgba(255, 255, 255, .78),
+              3px 3px 5px 1px rgba(94, 104, 121, .288),
+              3px 3px 7px rgba(94, 104, 121, .188);
+  color: rgb(231, 233, 234);
+  text-shadow: 1px 1px 2px rgb(133, 132, 132),
+               0 0 16px rgb(230, 230, 230),
+               0 0 3.2px rgb(206, 206, 206);
+    cursor: cell;
+}
+
+.clearButton {
+   font-size: 12px;
+  background: rgb(222, 23, 23);
+    border-radius: 5px;
+  box-shadow: -3px -3px 5px 1px rgba(255, 255, 255, .88),
+              -3px -3px 7px rgba(255, 255, 255, .78),
+              3px 3px 5px 1px rgba(94, 104, 121, .288),
+              3px 3px 7px rgba(94, 104, 121, .188);
+  color: rgb(231, 233, 234);
+  text-shadow: 1px 1px 2px rgb(22, 21, 21),
+               0 0 16px rgb(230, 230, 230),
+               0 0 3.2px rgb(206, 206, 206);
+}
+
+#reworkBtn:hover {
+  color: rgb(224, 31, 75);
+  text-shadow: 1px 1px 2px rgb(133, 132, 132),
+               0 0 16px rgb(230, 230, 230),
+               0 0 3.2px rgb(235, 235, 235);
+  background: rgb(231, 233, 234);
+  box-shadow: inset -3px -3px 5px 1px rgba(255, 255, 255, .88),
+              -3px -3px 7px 1px rgba(255, 255, 255, .78),
+              inset 3px 3px 5px 1px rgba(94, 104, 121, .288),
+              3px 3px 7px 1px rgba(94, 104, 121, .188);
+}
+  /* The Modal (background) */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            padding-top: 100px; /* Location of the box */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 50%;
+            border-radius: 5px;
+        }
+
+        /* The Close Button */
+        .close {
+            color: #aaaaaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        label {
+  left: 0;
+  top: 10px;
+  transition: all 0.3s;
+}
+        .modal-content label
+ {
+
+  font-size: 12px;
+            margin-top: -20px;
+    margin-right: -20px;
+}
+        .picadilly {
+  position: relative;
+  color: #fff;
+  font-weight: 100 !important;
+  -webkit-text-stroke: 7px #FD3A58;
+  letter-spacing: 5px;
+  -webkit-filter: drop-shadow(9px 11px 0 #98B5CC);
+  text-align: center;
+  line-height: 1.2;
+  z-index: 2;
+}
+        .pic-container {
+   border: 1px solid aliceblue;
+    width: 739px;
+    height: 100%;
+    display: inline-block;
+    position: fixed;
+    zoom: 75%;
+    border-radius: 5px;
+            padding: 40px;
+
+}
+        .pic-container2 {
+    border: 1px solid aliceblue;
+    width: 925px;
+    height: 100%;
+    display: inline-block;
+    position: fixed;
+    zoom: 65%;
+    border-radius: 5px;
+    padding: 40px;
+}
+#tag1 {
+   float: left;
+    position: absolute;
+    right: 183px;
+    top: 767px;
+    background-color: blue;
+    border-radius: 50%;
+    height: 70px;
+    width: 70px;
+    opacity: 60%;
+    text-align: center;
+    align-items: center;
+    font-size: xxx-large;
+    color: white;
+}
+#tag2 {
+   float: left;
+    position: absolute;
+    right: 257px;
+    top: 749px;
+    background-color: blue;
+    border-radius: 50%;
+    height: 70px;
+    width: 70px;
+    opacity: 60%;
+    text-align: center;
+    align-items: center;
+    font-size: xxx-large;
+    color: white;
+}
+
+#tag3 {
+   float: left;
+    position: absolute;
+    right: 332px;
+    top: 734px;
+    background-color: blue;
+    border-radius: 50%;
+    height: 70px;
+    width: 70px;
+    opacity: 60%;
+    text-align: center;
+    align-items: center;
+    font-size: xxx-large;
+    color: white;
+}
+.tag6342008 {
+    float: left;
+    position: absolute;
+    background-color: red;
+    border-radius: 50%;
+    height: 85px;
+    width: 80px;
+    opacity: 60%;
+    text-align: center;
+    align-items: center;
+    font-size: xxx-large;
+    color: white;
+    top: 247px;
+
+}
+
+#table-container tr {
+    border-bottom: 1px solid aliceblue;
+    font-size: small;
+}
+#shop:after {
+  content: "🛠🅂🄼🄰🅁🅃 🅃🄾🅁🅀🅄🄴 🅃🄾🄾🄻🛠";
+  font-style: normal;
+  font-weight: 600;
+  text-decoration: inherit;
+  position: absolute;
+  font-size: 90px;
+  color: #c7e3eb;
+  top: 50%;
+  left: 50%;
+  margin: -200px 0 0 -700px;
+  z-index: -1;
+    rotate: 325deg;
+    opacity: 30%;
+}
+
+
+.ipAdd {
+  border: 1px solid #4099de;
+  border: none;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.33);
+  display: flex;
+  font-size: 1rem;
+  justify-content: space-between;
+  height: 2.5rem;
+  width: 632px;
+    margin-bottom: 20px;
+}
+
+input {
+  font-family: inherit;
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  font-size: 1em;
+
+  padding: 0 1em;
+}
+
+#ipbutton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  background-color: #4099de;
+  color: #fff;
+  font-family: "Nunito";
+  font-weight: 800;
+  font-size: 1em;
+  line-height: 1em;
+  padding: 0 1em;
+  margin: 0;
+  border: none;
+  outline: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,.2);
+  transform: all 400ms ease;
+}
+
+</style>
+
+<body>
+<div style="">
+<div class="ipAdd">
+    <input type="text" id="ip" placeholder="ip Address..." value="http://10.10.25.100:8081" disabled>
+    <button id="ipbutton" class="" disabled>IP</button>
+  </div>
+<div id="shop" style="display: inline-block; top: 0; width: min-content">
+
+<div style="display: inline-flex">
+    <form class="label-maker" >
+        <div style="display: inline-flex" >
+    <label for="f_name"></label>
+    <input id="f_name" type="text" value="HSN032820" title="FRAME SN" placeholder="FRAME SN" required/>
+        <label for="sop_name" style="padding-left: 15px"></label>
+    <input id="sop_name" type="text" value="" placeholder="SOP-BARCODE" title="SOP-BARCODE" required/>
+            </div>
+        <div style="display: inline-flex; margin-top: 30px">
+        <label for="id_name" style=""></label>
+    <input id="id_name" type="text" value="" placeholder="E-NUMBER" title="E-NUMBER" required/>
+        <label for="screw_name" style="padding-left: 15px"></label>
+    <input id="screw_name" type="text" value="" placeholder="SCREW" title="SCREW" />
+</div>
+
+        </form>
+    <button class="button-30" id="startButton" role="button" onclick="sendFrameInfo()" >START</button>
+    </div>
+
+
+
+
+
+    <table id="viewTable" style="display: none">
+    <thead>
+      <tr>
+        <th style="border-top-left-radius: 5px;">SCREW</th>
+        <th>DESCRIPTION</th>
+        <th >PROGRESS</th>
+          <th style="border-top-right-radius: 5px;">REWORK</th>
+      </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td id="screwId"></td>
+        <td id="screwDescription">NUT HEX M8</td>
+        <td><div class="loader" id="loader"></div><div class="checkmark" id="checkmarkbox" style="display: inline-flex">
+  <svg version="1.1" id="Layer_1" x="0px" y="0px"
+	 viewBox="0 0 161.2 161.2" enable-background="new 0 0 161.2 161.2" xml:space="preserve">
+<circle class="path" fill="none" stroke="#228B22" stroke-width="10" stroke-miterlimit="10" cx="80.6" cy="80.6" r="62.1"/>
+<polyline class="path" fill="none" stroke="#228B22" stroke-width="15" stroke-linecap="round" stroke-miterlimit="10" points="113,52.8
+	74.1,108.4 48.2,86.4 "/>
+
+<circle class="spin" fill="none" stroke="#228B22" stroke-width="4" stroke-miterlimit="15" stroke-dasharray="12.2175,12.2175" cx="80.6" cy="80.6" r="73.9"/>
+
+</svg>
+</div><div id="updateStatus" style="display: inline-flex;padding-left: 10px;"></div></td>
+        <td id="rework"><button id="reworkBtn" onclick="rework()">↩</button></td>
+    </tr>
+    <tr><td><button class="clearButton" id="stopButton" style="margin-left: auto; font-size: large" role="button" onclick="stopProcess()">Clear⎚</button></td></tr>
+    </tbody>
+</table>
+<div id="table-container">
+</div>
+
+ </div>
+{#<div style="display: inline-block; position: fixed; height: 100%; zoom: 75%; margin-left: 120px">
+<embed src="../static/P110%20process%20flow%20ST_rev2.pdf" width="1079px" height="100%"
+ type="application/pdf"></div>#}
+<div class="pic-container" id="1263610" style="display: none">
+    <div class="tag1263610" id="tag1">1</div><div class="tag1263610" id="tag2">2</div><div class="tag1263610" id="tag3">3</div>
+    <img src="../static/Picture1.png" alt="">
+</div>
+
+<div class="pic-container2" id="6342008" style="display: none">
+    <div class="tag6342008" style="left: 130px;" id="tag6342008">1</div><div class="tag6342008" id="63420082" style="left: 203px;">2</div><div class="tag6342008" id="63420083" style="left: 288px;">3</div>
+    <div class="tag6342008" id="63420084" style="left: 377px">4</div><div class="tag6342008" id="63420085" style="left: 463px">5</div><div class="tag6342008" id="63420086" style="left: 553px">6</div><div class="tag6342008" id="63420087" style="left: 640px">7</div><div class="tag6342008" id="63420088" style="left: 720px">8</div><div class="tag6342008" id="63420089" style="left: 796px">9</div>
+    <img src="../static/Picture2.png" alt="">
+</div>
+
+<div id="myModal" class="modal">
+
+  <!-- Modal content -->
+  <div class="modal-content">
+    <span class="close">&times;</span>
+      <h1 class="picadilly">Add the Reason for Rework</h1>
+
+       <form class="label-maker">
+        <div style="display: inline-flex">
+    <label for="rework_f_name">Frame SN:</label>
+    <input id="rework_f_name" type="text" value="" disabled/>
+            <label for="screw_id" style="padding-left: 15px">Screw:</label>
+    <input id="screw_id" type="text" value="" disabled/>
+
+            </div>
+        <div style="display: inline-flex; margin-top: 30px">
+
+<label for="time_stamp">TimeStamp</label>
+    <input id="time_stamp" style="margin-left: -6px;  letter-spacing: 0" type="text" value="" disabled/>
+<label for="screw_num">Screw No.</label>
+    <input id="screw_num" style="width: 12px" type="text" value="" disabled/>
+            </div>
+           <div style="display: inline-flex">
+
+            </div>
+           <div style="display: grid; width: -webkit-fill-available; height: 120px">
+            <label for="rework_text" style=""></label>
+    <textarea id="rework_text" cols="3"  placeholder="Rework Reason" style="font-size: x-large; margin-top: 10px"></textarea>
+               <button id="addReworkText" >SUBMIT</button>
+</div>
+
+        </form>
+  </div>
+
+</div>
+
+</div>
+</body>
+<script>
+    function displayImage(){
+         let value = document.getElementById("screw_name").value;
+        if (value === '1263610')
+        {
+            document.getElementById(value).style.display = '';
+            document.getElementById('6342008').style.display = 'none';
+
+
+
+        }
+        else if (value === '6342008'){
+            document.getElementById(value).style.display = '';
+            document.getElementById('1263610').style.display = 'none';
+        }
+    }
+    document.getElementById("screw_name").addEventListener("keypress",  function() {
+
+       displayImage();
+
+    })
+
+</script>
+<script>
+
+
+  function stopProcess() {
+      document.getElementById('startButton').innerHTML= 'START';
+        document.getElementById('startButton').style.background = '#FCFCFD';
+        document.getElementById('updateStatus').innerHTML= '';
+        document.getElementById('viewTable').style.display = 'none';
+        location.reload();
+
+        {#let c1 = document.getElementsByClassName('pic-container2');
+        while (c1.length > 0) c1[0].remove();
+        let c2 = document.getElementsByClassName('pic-container');
+        while (c2.length > 0) c2[0].remove();#}
+      {#fetch("/stopServer", {
+          method: "GET",
+      })
+          .then(response => response.json())
+          .then(result =>
+
+              console.log(result),
+          )
+          .catch(error => console.log('error', error));#}
+
+  }
+</script>
+<script>
+    function makeTable(result) {
+        // Create a table element
+        const table = document.createElement("table");
+
+        function createTable() {
+            // Check if the table already exists
+            const existingTable = document.querySelector("#table-container table");
+            const existingTableTr = document.querySelector("#table-container table tr td");
+            if (existingTable || existingTableTr) {
+                console.log("Table already exists. Creating a new one.");
+                existingTable.remove()
+               // makeTable(result)
+                //return;
+            }
+
+           {# if (existingTable || existingTableTr) {
+                const existingTableRows = document.getElementById("reworkTable");
+                console.log(existingTableRows.rows)
+                existingTableRows.deleteRow(0);
+
+                console.log("Table already exists. Creating a new one.");
+                result.forEach((rowData, index) => {
+                const row = document.createElement("tr");
+                rowData.forEach(cellData => {
+                    const td = document.createElement("td");
+                    td.textContent = cellData;
+                    // Add a button to the last cell (Actions column)
+                    //console.log(rowData.length)
+                    row.appendChild(td);
+                });
+               // Create a separate cell for the button
+    const actionTd = document.createElement("td");
+    const button = document.createElement("button");
+    button.id = "myButtonId" + index ;
+    //button.onclick = openModal(btn_id)
+    button.textContent = "⛔"; // Customize the button label
+
+    // Add event listener or other button functionality here
+                 button.addEventListener('click', e => openModal(button.id));
+//reworkProcess.onclick = openModal()
+    actionTd.appendChild(button);
+    row.appendChild(actionTd);
+    existingTable.appendChild(row);
+    //const cells = document.querySelectorAll("#table-container tr");
+    //console.log(cells.innerText)
+#}{#for(let i = 0; i < cells.length; i++){
+    if(cells[i].innerText !== row[i].innerText) {
+        existingTable.appendChild(row);
+    }
+}#}{#
+
+
+
+  });
+                return;
+            }#}
+const table = document.createElement("table");
+            table.id = 'reworkTable'
+// Create table headers (th elements)
+            const headers = ["Barcode", "Timestamp", "Torque", "Angle", "Screw", "Num", "Actions"];
+            const headerRow = document.createElement("thead");
+            headers.forEach(headerText => {
+               // const thead = document.createElement("thead");
+                const th = document.createElement("th");
+
+                th.textContent = headerText;
+                //thead.appendChild(th);
+                headerRow.appendChild(th);
+            });
+            table.appendChild(headerRow);
+
+// Populate table rows (td elements)
+            result.forEach((rowData, index) => {
+                const row = document.createElement("tr");
+                rowData.forEach(cellData => {
+                    const td = document.createElement("td");
+                    td.textContent = cellData;
+                    // Add a button to the last cell (Actions column)
+                    //console.log(rowData.length)
+                    row.appendChild(td);
+                });
+               // Create a separate cell for the button
+    const actionTd = document.createElement("td");
+    const button = document.createElement("button");
+    button.id = "myButtonId" + index ;
+    //button.onclick = openModal(btn_id)
+    button.textContent = "⛔"; // Customize the button label
+
+    // Add event listener or other button functionality here
+                 button.addEventListener('click', e => openModal(button.id));
+//reworkProcess.onclick = openModal()
+    actionTd.appendChild(button);
+    row.appendChild(actionTd);
+
+    table.appendChild(row);
+
+
+  });
+
+// Append the table to a container (e.g., a div with id "table-container")
+            const tableContainer = document.getElementById("table-container");
+            tableContainer.appendChild(table);
+        }
+
+        // Call the function to create the table
+        createTable();
+    }
+
+</script>
+<script>
+    function rework(){
+       let frame = document.getElementById('f_name').value;
+       let screw = document.getElementById('screw_name').value;
+fetch("/rework/" + frame + "/" + screw , {
+            method: "GET",
+        })
+            .then(response => response.json())
+            .then(result =>
+                //document.getElementById('text_val').text = result.Torque.Value,
+            //console.log(result),
+            makeTable(result)
+            //alert('uuu')
+            //increment('4322432')
+              // socketConnect()
+
+                //printIt(result)
+            )
+            .catch(error => console.log('error', error));
+
+    }
+</script>
+<script>
+    function isEmpty(str) {
+    return (!str || str.length === 0 );
+}
+function checkValue(){
+    console.log('All assets are loaded')
+    //let frame = document.getElementById('f_name').value;
+      //  let sop = document.getElementById('sop_name').value;
+       // let enumber = document.getElementById('id_name').value;
+        let screw = document.getElementById('screw_name').value;
+        let btn = document.getElementById('startButton');
+        console.log(screw)
+    document.getElementById('startButton').disabled = isEmpty(screw);
+
+
+}
+    </script>
+<script>
+   {# function getRandomColor(){
+return  "#000000".replace(/0/g,function(){
+    return (~~(Math.random()*16)).toString(16);});
+}
+setInterval(function(){
+document.getElementById("startButton").style.background = 'linear-gradient('+(Math.random()*360)+'deg,'+ getRandomColor()+ ' 0%,'+getRandomColor()+ ' 100%)';
+}, 1000);#}
+    function sendFrameInfo() {
+        console.log('process started')
+displayImage();
+        //document.getElementById('checkmark').style.display = 'none';
+         //document.getElementById('checkmarkbox').style.visibility = 'hidden';
+         document.getElementById('startButton').innerHTML= '🅸🅽 🅿🆁🅾🅶🆁🅴🆂🆂';
+         document.getElementById('startButton').disabled = true;
+        document.getElementById('startButton').style.background = '#c2c200';
+
+        document.getElementById('updateStatus').innerHTML= '';
+        document.getElementById('viewTable').style.display = 'table';
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('checkmarkbox').style.display = 'none';
+        //document.getElementById('checkmarkbox').style.visibility = 'hidden';
+        let ip = document.getElementById('ip').value;
+        let frame = document.getElementById('f_name').value;
+        let sop = document.getElementById('sop_name').value;
+        let enumber = document.getElementById('id_name').value;
+        let screw = document.getElementById('screw_name').value;
+        document.getElementById('screwId').innerText = screw;
+        let timestamp = new Date().toISOString()
+        let formData = new FormData()
+        formData.append("ip", ip);
+formData.append("frame", frame);
+   formData.append("sop", sop);
+   formData.append("enumber", enumber);
+   formData.append("screw", screw);
+   formData.append("timestamp", timestamp);
+        fetch("/latestvalue", {
+            method: "POST",
+   body: formData
+        })
+            .then(response => response.json())
+            .then(result =>
+                //document.getElementById('text_val').text = result.Torque.Value,
+            //console.log(result),
+checkIfAllScrewOk(result),
+            //alert('uuu')
+            //increment('4322432')
+               socketConnect()
+
+                //printIt(result)
+            )
+            .catch(error => console.log('error', error));
+
+      }
+</script>
+<script>
+    function checkIfAllScrewOk(result)
+    {
+        if (result.message === "All screws OK") {
+            document.getElementById('updateStatus').innerHTML = " All screws have been tightened";
+            document.getElementById('loader').style.display = 'none';
+        document.getElementById('checkmarkbox').style.display = '';
+        let frame = document.getElementById('f_name').value;
+            let screw = document.getElementById('screw_name').value;
+        changeColors(frame, screw)
+        {#let elements = document.getElementsByClassName("tag");
+        for (let i = 0; i < elements.length; i++) {
+        elements[i].style.backgroundColor="green";
+    }#}
+        document.getElementById('startButton').innerHTML= '⟳ 🆁🅴🆂🆃🅰🆁🆃';
+        document.getElementById('startButton').style.background = 'green';
+        }
+    }
+</script>
+<script>
+
+function socketConnect() {
+    console.log('socket connected')
+   // if (result.message === "All screws OK") {
+   //     document.getElementById('updateStatus').innerHTML = " All screws have been tightened";
+  //  } else {
+        document.getElementById('loader').style.display = '';
+        document.getElementById('checkmarkbox').style.display = 'none'
+        //document.getElementById('checkmarkbox').style.display = "flex";
+        var socket = io.connect('/test');
+        socket.on('count update', function (msg) {
+            console.log('Count: ' + msg.count);
+            console.log('Number of screws: ' + msg.number_of_screws);
+            console.log('screws number: ' + msg.screw_num);
+            document.getElementById('viewTable').style.display = 'table';
+            document.getElementById('screwId').innerText = document.getElementById('screw_name').value
+            document.getElementById('updateStatus').innerHTML = msg.count + "/" + msg.number_of_screws + " screws have been tightened";
+            let frame = document.getElementById('f_name').value;
+            let screw = document.getElementById('screw_name').value;
+            changeColors(frame, screw)
+          {#  const tag1 = document.getElementsByClassName("tag")[0];
+            const tag2 = document.getElementsByClassName("tag")[1];
+            const tag3 = document.getElementsByClassName("tag")[2];
+            let r_table = document.getElementById('reworkTable');
+
+            if(!r_table) {
+                switch (msg.count) {
+
+                    case 1:
+                        tag1.style.backgroundColor = "green";
+                        document.getElementById('startButton').innerHTML = '..Running';
+                        break;
+                    case 2:
+                        //tag1.style.backgroundColor = "green";
+                        tag2.style.backgroundColor = "green";
+                        document.getElementById('startButton').innerHTML = '..Running';
+                        break;
+                    case 3:
+                        //tag1.style.backgroundColor = "green";
+                        //tag2.style.backgroundColor = "green";
+                        tag3.style.backgroundColor = "green";
+                }
+            }
+            else {
+                switch (msg.screw_num) {
+
+                    case 1:
+                        tag1.style.backgroundColor = "green";
+                        //document.getElementById('startButton').innerHTML = '..Running';
+                        break;
+                    case 2:
+                        //tag1.style.backgroundColor = "green";
+                        tag2.style.backgroundColor = "green";
+                        //document.getElementById('startButton').innerHTML = '..Running';
+                        break;
+                    case 3:
+                        //tag1.style.backgroundColor = "green";
+                        //tag2.style.backgroundColor = "green";
+                        tag3.style.backgroundColor = "green";
+                }#}
+                {#const rows = r_table.getElementsByTagName("tr");
+                const output = [];
+                const total_count = [1,2,3];
+            for(let i=0; i<rows.length; i++)
+{
+output.push(rows[i].getElementsByTagName("td")[5].innerHTML);//instead of 1 pass column index
+}
+            console.log('column value')
+                console.log(total_count.filter(n => !output.includes(n)))
+            let not_green = total_count.filter(n => !output.includes(n))
+                console.log(not_green)
+                document.getElementsByClassName("tag")[1].style.backgroundColor = 'yellow';#}
+                //console.log('column value')
+                //console.log(total_count.filter(n => !output.includes(n)))
+
+               {# output.forEach(value => {
+                    switch (value){
+                        case 1:
+                        tag1.style.backgroundColor = "green";
+                        document.getElementById('startButton').innerHTML = '..Running';
+                        break;
+                    case 2:
+                        //tag1.style.backgroundColor = "green";
+                        tag2.style.backgroundColor = "green";
+                        document.getElementById('startButton').innerHTML = '..Running';
+                        break;
+                    case 3:
+                        //tag1.style.backgroundColor = "green";
+                        //tag2.style.backgroundColor = "green";
+                        tag3.style.backgroundColor = "green";
+                    }
+            });#}
+            //}
+            if (msg.count === msg.number_of_screws) {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('checkmarkbox').style.display = "";
+                document.getElementById('startButton').innerHTML= '✅ ｃｏｍｐｌｅｔｅｄ';
+                document.getElementById('startButton').disabled = false;
+                 document.getElementById('startButton').style.background = 'green';
+                 document.getElementById('startButton').addEventListener("mouseover", function() {
+                     if (document.getElementById('startButton').innerHTML === '✅ ｃｏｍｐｌｅｔｅｄ') {
+                         document.getElementById('startButton').innerHTML = '⟳ 🆁🅴🆂🆃🅰🆁🆃';
+                     }
+});
+                document.getElementById('checkmark').style.display = 'inline-flex';
+                console.log("disconnected")
+                //changeColors(frame, screw);
+                socket.io.disconnect()
+            }
+            else {
+                document.getElementById('loader').style.display = '';
+        document.getElementById('checkmarkbox').style.display = 'none';
+        document.getElementById('startButton').innerHTML= '🅸🅽 🅿🆁🅾🅶🆁🅴🆂🆂';
+        document.getElementById('startButton').disabled = true;
+        document.getElementById('startButton').style.background = '#c2c200';
+        //socket.io.connect()
+            }
+        });
+        socket.on('connect_error', function (err) {
+            // handle server error here
+            console.log('Error connecting to server');
+            socket.io.disconnect()
+        });
+    }
+//}
+</script>
+<script>
+
+         async function changeColors(sn, screw) {
+    try {
+        const response = await fetch("/getScrewNumbers/" + sn + "/" + screw , {
+            method: "GET",
+
+        });
+        const result = await response.json();
+        console.log(result)
+
+        let setA = new Set(result.message.map(JSON.stringify));
+
+// Filter out the elements in B that are in A
+let nonGreen = result.message2.filter(item => !setA.has(JSON.stringify(item)));
+        //let nonGreen = result.message2.filter(n => !result.message.includes(n));
+        console.log(nonGreen)
+         result.message.forEach(cellData => {
+             console.log(cellData)
+
+                 document.getElementsByClassName('tag'+screw)[cellData - 1].style.backgroundColor = "green";
+
+                });
+         nonGreen.forEach(cellData2 => {
+                      document.getElementsByClassName('tag'+screw)[cellData2 - 1].style.backgroundColor = "red";
+                })
+
+
+
+    } catch (error) {
+        console.log('error', error);
+    }
+}
+
+</script>
+<script>
+    async function fetchData(formData) {
+    try {
+        const response = await fetch("/delrework", {
+            method: "POST",
+            body: formData
+        });
+        const result = await response.json();
+        console.log(result)
+        if(result.message === 'Please screw the last rework first'){
+            Toastify({
+
+text: '⚠ '+ result.message,
+className: "warning",
+gravity: "bottom",
+position: "right",
+style: {
+    height: "45px",
+    borderRadius: "5px",
+  minWidth: "250px",/* Set a default minimum width */
+  marginLeft: "-650px",
+  backgroundColor: "MediumVioletRed", /* Background color */
+  color:" #fff",/* White text color */
+  textAlign: "center", /* Centered text */
+  padding: "16px", /* Padding */
+  position: "fixed", /* Sit on top of the screen */
+  zIndex: "1", /* Add a z-index if needed */
+  left: "50%", /* Center the snackbar */
+  bottom: "30px", /* 30px from the bottom */
+  fontFamily: "monospace",
+    fontSize: "x-large",
+  display: "inline-flex",
+  lineHeight: "12px",
+
+  },
+duration: 3000
+
+}).showToast();
+            //alert(result.message)
+            rework()
+        }
+        //socketConnect();
+
+
+    } catch (error) {
+        console.log('error', error);
+    }
+}
+
+
+    document.getElementById("addReworkText").addEventListener("click",  function(event){
+  event.preventDefault()
+
+       // let reworkTable = document.getElementById('reworkTable');
+        let rework_text = document.getElementById('rework_text').value ;
+        let frame = document.getElementById('rework_f_name').value;
+        let screw = document.getElementById('screw_id').value;
+        let screw_num = document.getElementById('screw_num').value;
+        let timestamp = document.getElementById('time_stamp').value;
+        let ip = document.getElementById('ip').value;
+       // alert(timestamp)
+
+        let formData = new FormData()
+        formData.append("ip", ip);
+formData.append("frame", frame);
+   formData.append("screw", screw);
+   formData.append("screw_num", screw_num);
+   formData.append("timestamp", timestamp);
+   formData.append("rework_text", rework_text);
+
+   {#switch (screw_num) {
+  case '1':
+    tag1.style.backgroundColor = "blue";
+    //document.getElementById('startButton').innerHTML= '..Running';
+    break;
+  case '2':
+    tag2.style.backgroundColor = "blue";
+    //document.getElementById('startButton').innerHTML= '..Running';
+    break;
+  case '3':
+    tag3.style.backgroundColor = "blue";
+}#}
+try {
+    fetchData(formData);
+    getTd(timestamp);
+    changeColors(frame, screw)
+
+}
+catch (error) {
+        console.log('error', error);
+    }
+//fetchData(timestamp, formData);
+
+        {#fetch("/delrework", {
+            method: "POST",
+   body: formData
+        })
+            .then(response => {return response.json()})
+            .then(result => {
+                //console.log(result)
+                getTd(timestamp)
+if(result.message!== 'Please screw the last rework first'){
+    console.log(result)
+
+
+        }#}
+                //alert(result),
+//getTd(timestamp)
+//socketConnect()
+
+                //return getTd(result.message)
+               // return socketConnect()
+            //})
+            {#then(() => {
+  console.log('before function 2');
+  return socketConnect();
+})#}
+
+
+
+           // .catch(error => console.log('error', error));
+
+    });
+     function getTd(tdValue) {
+
+        let tableId = 'reworkTable'; // replace with your table id
+
+        let table = document.getElementById(tableId);
+        let rowss = table.getElementsByTagName('tr');
+
+        for (let i = 0; i < rowss.length; i++) {
+            let tds = rowss[i].getElementsByTagName('td');
+
+            for (let j = 0; j < tds.length; j++) {
+                if (tds[j].textContent === tdValue) {
+                    // Found the tr, do something with it
+                    console.log(rowss[i]);
+                    //console.log(table.rows.length)
+                    table.removeChild(rowss[i]);
+
+                    document.getElementById("myModal").style.display = "none";
+                    const rowCount = table.rows.length;
+        console.log('rowCount')
+        console.log(rowCount)
+        if(rowCount < 1)
+        {
+            table.remove()
+        }
+
+
+
+                }
+            }
+        }
+
+socketConnect()
+
+    }
+</script>
+<script>
+function openModal(btnId) {
+// Get the modal
+    const modal = document.getElementById("myModal");
+
+// Get the button that opens the modal
+    const btn = document.getElementById(btnId);
+    let reworkTable = document.getElementById('reworkTable');
+
+    const row_frame_sn = btn.parentNode.parentElement.children[0].textContent;
+    let row_timestamp = btn.parentNode.parentElement.children[1].textContent.trim();
+        let row_screw = btn.parentNode.parentElement.children[4].textContent.trim();
+        let row_screw_num = btn.parentNode.parentElement.children[5].textContent.trim();
+
+        document.getElementById('rework_f_name').value = row_frame_sn;
+        document.getElementById('time_stamp').value = row_timestamp;
+        document.getElementById('screw_id').value = row_screw;
+        document.getElementById('screw_num').value = row_screw_num;
+        console.log(row_screw)
+                //console.log(row_screw)
+
+// Get the <span> element that closes the modal
+    const span = document.getElementsByClassName("close")[0];
+
+// When the user clicks the button, open the modal
+    btn.onclick = function () {
+        modal.style.display = "block";
+    }
+
+// When the user clicks on <span> (x), close the modal
+    span.onclick = function () {
+        modal.style.display = "none";
+    }
+
+// When the user clicks anywhere outside of the modal, close it
+    window.onclick = function (event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+
+}
+</script>
+<script>
+    document.getElementById('f_name').addEventListener('keyup', function(e) {
+    e.preventDefault();
+    if (e.key === 'Enter') {
+        document.getElementById('sop_name').focus();
+    }
+});
+     document.getElementById('sop_name').addEventListener('keyup', function(e) {
+    e.preventDefault();
+    if (e.key === 'Enter') {
+        document.getElementById('id_name').focus();
+    }
+});
+     document.getElementById('id_name').addEventListener('keyup', function(e) {
+    e.preventDefault();
+    if (e.key === 'Enter') {
+        document.getElementById('screw_name').focus();
+    }
+});
+     document.getElementById('screw_name').addEventListener('blur', function(e) {
+   // e.preventDefault();
+    document.getElementById('startButton').disabled = false;
+
+});
+     document.getElementById('screw_name').addEventListener('keyup', function(e) {
+   e.preventDefault();
+   if (e.key === 'Enter' && !isEmpty(document.getElementById('screw_name').value)) {
+        sendFrameInfo()
+    }
+
+});
+
+
+</script>
+</html>
